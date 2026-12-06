@@ -40,7 +40,7 @@ async function users(){const{data}=await sb.from("profiles").select("*").order("
 async function setRole(id,r){const{error}=await sb.from("profiles").update({role:r}).eq("id",id);toast(error?"فشل":"تم تغيير الدور ✔")}
 /* ===== المخالفات والتصاريح ===== */
 /* ===== تسجيل المخالفة: اقتراحات أثناء الكتابة + كتالوج غرامات جاهز ===== */
-const CUR=CONFIG.currency||"ج.م",offN=()=>me?.user_metadata?.full_name||pf?.discord_name||"";
+const CUR=CONFIG.currency||"⃁",offN=()=>me?.user_metadata?.full_name||pf?.discord_name||"";
 const notify=(ch,t,d)=>{if(CONFIG.api)fetch(CONFIG.api,{method:"POST",headers:{"Content-Type":"application/json",...(CONFIG.h||{})},body:JSON.stringify({form:t,data:d,channel:ch})}).catch(()=>{})};
 const cSearch=async q=>{const s=q.replace(/[,()%*]/g," ").trim();const{data}=await sb.from("citizens").select("*").or(`name.ilike.%${s}%,mc_name.ilike.%${s}%,discord_name.ilike.%${s}%,national_id.ilike.%${s}%`).limit(8);return data||[]};
 function ac(inp,list,fetcher,render,pick){let t;inp.addEventListener("input",()=>{clearTimeout(t);const q=inp.value.trim();if(q.length<2){list.innerHTML="";return}t=setTimeout(async()=>{const r=await fetcher(q);list.innerHTML=r.length?r.map((x,i)=>`<div class="sg" data-i="${i}">${render(x)}</div>`).join(""):`<div class="sg" style="color:var(--mut)">لا توجد نتائج، يمكنك كتابة الاسم يدوياً</div>`;list.querySelectorAll("[data-i]").forEach(el=>el.onclick=()=>{pick(r[+el.dataset.i]);list.innerHTML=""})},220)})}
