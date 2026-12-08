@@ -50,7 +50,7 @@ CONFIG.muni=[
  {n:"اقتراح لتطوير المدينة",d:"شاركنا فكرتك.",q:["عنوان الاقتراح","التفاصيل"]}]}];
 
 CONFIG.newsImg="images/news.png";
-CONFIG.currency="ج.م";CONFIG.mcServer="";
+CONFIG.currency="⃁";CONFIG.mcServer="";
 CONFIG.shop=[
  {n:"حزمة VIP",p:100,d:"مميزات حصرية ورتبة مميزة داخل السيرفر.",img:""},
  {n:"مركبة مميزة",p:150,d:"مركبة بتصميم خاص لشخصيتك.",img:""},
